@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -133,6 +134,17 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 .btn-cancel { background: var(--bg3); color: var(--text2); border: 1px solid var(--border); }
 .btn-cancel:hover { background: var(--border); }
 
+/* ── SIGN-IN LOCK ── */
+body.locked .page, body.locked .nav-right { visibility: hidden; }
+.lock-overlay { display: none; position: fixed; inset: 0; z-index: 600; background: var(--bg); align-items: center; justify-content: center; padding: 20px; }
+body.locked .lock-overlay { display: flex; }
+.lock-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 28px; width: 100%; max-width: 360px; }
+.lock-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.lock-sub { font-size: 12px; color: var(--text3); margin-bottom: 22px; }
+.lock-error { font-size: 12px; color: var(--red); min-height: 18px; margin-top: 10px; }
+.signout-btn { font-size: 11px; color: var(--text3); background: none; border: 1px solid var(--border2); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-family: inherit; }
+.signout-btn:hover { color: var(--text); border-color: var(--text); }
+
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -147,7 +159,21 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 }
 </style>
 </head>
-<body>
+<body class="locked">
+
+<div class="lock-overlay">
+  <form class="lock-card" onsubmit="event.preventDefault(); signIn();">
+    <div class="lock-title">Finance is locked</div>
+    <div class="lock-sub">Sign in to see your balances.</div>
+    <div class="modal-field"><label>Email</label><input type="email" id="login-email" autocomplete="username" required></div>
+    <div class="modal-field"><label>Password</label><input type="password" id="login-password" autocomplete="current-password" required></div>
+    <div class="modal-actions" style="margin-top:16px">
+      <a href="index.html" class="btn btn-cancel" style="text-align:center;text-decoration:none">Back</a>
+      <button type="submit" class="btn btn-primary" id="login-btn">Sign in</button>
+    </div>
+    <div class="lock-error" id="login-error"></div>
+  </form>
+</div>
 
 <div class="modal-overlay" id="editModal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
@@ -180,6 +206,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
   <div class="nav-right">
     <div class="last-updated"><div class="live-dot"></div><span id="last-updated-txt">Updating...</span></div>
     <div class="nav-date" id="nav-date"></div>
+    <button class="signout-btn" onclick="signOut()">Sign out</button>
   </div>
 </nav>
 
@@ -312,20 +339,15 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 <script>
 const FINANCE = {
   accounts: [
-    { name:'Central Bank',   type:'Checking / Savings',  icon:'CB', color:'#1a1a1a', bg:'#f2f2ef', balance:24500,  change:+320,  isCash:true,  isCrypto:false },
-    { name:'Vanguard',       type:'Brokerage / IRA',     icon:'VG', color:'#c41230', bg:'#fdf0f0', balance:142000, change:+2840, isCash:false, isCrypto:false },
-    { name:'Fidelity',       type:'401k / Investments',  icon:'FD', color:'#008000', bg:'#e6f4ef', balance:98000,  change:+1960, isCash:false, isCrypto:false },
-    { name:'Bitcoin',        type:'Crypto',              icon:'₿',  color:'#f7931a', bg:'#fff7ed', balance:0,      change:0,     isCash:false, isCrypto:false },
-    { name:'Ethereum',       type:'Crypto',              icon:'Ξ',  color:'#627eea', bg:'#eef3ff', balance:0,      change:0,     isCash:false, isCrypto:false },
+    { name:'Central Bank',   type:'Checking / Savings',  icon:'CB', color:'#1a1a1a', bg:'#f2f2ef', balance:0, change:0,  isCash:true,  isCrypto:false },
+    { name:'Vanguard',       type:'Brokerage / IRA',     icon:'VG', color:'#c41230', bg:'#fdf0f0', balance:0, change:0, isCash:false, isCrypto:false },
+    { name:'Fidelity',       type:'401k / Investments',  icon:'FD', color:'#008000', bg:'#e6f4ef', balance:0, change:0, isCash:false, isCrypto:false },
+    { name:'Bitcoin',        type:'Crypto',              icon:'₿',  color:'#f7931a', bg:'#fff7ed', balance:0, change:0,     isCash:false, isCrypto:false },
+    { name:'Ethereum',       type:'Crypto',              icon:'Ξ',  color:'#627eea', bg:'#eef3ff', balance:0, change:0,     isCash:false, isCrypto:false },
   ],
-  home: { current_value:385000, purchase_price:285000, mortgage_balance:210000 },
-  liabilities: { mortgage:210000, other:4200 },
-  nw_history: [
-    {month:'May 25',value:285000},{month:'Jun 25',value:291000},{month:'Jul 25',value:298000},
-    {month:'Aug 25',value:294000},{month:'Sep 25',value:307000},{month:'Oct 25',value:318000},
-    {month:'Nov 25',value:324000},{month:'Dec 25',value:331000},{month:'Jan 26',value:338000},
-    {month:'Feb 26',value:342000},{month:'Mar 26',value:351000},{month:'Apr 26',value:361000},
-  ]
+  home: { current_value:0, purchase_price:0, mortgage_balance:0 },
+  liabilities: { mortgage:0, other:0 },
+  nw_history: []  // filled from Supabase after sign-in
 };
 
 const fmt = (n,d=0) => '$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -377,7 +399,8 @@ function renderNetWorth() {
   const liab      = FINANCE.liabilities.mortgage + FINANCE.liabilities.other;
   const assets    = allAccts + home;
   const nw        = assets - liab;
-  const last      = FINANCE.nw_history[FINANCE.nw_history.length-2].value;
+  const prev      = FINANCE.nw_history[FINANCE.nw_history.length-2];
+  const last      = prev ? prev.value : nw;
   const change    = nw - last;
   document.getElementById('nw-total').textContent       = fmt(nw);
   document.getElementById('nw-assets').textContent      = fmt(assets);
@@ -385,14 +408,14 @@ function renderNetWorth() {
   document.getElementById('nw-investments').textContent = fmt(allAccts);
   document.getElementById('nw-cash').textContent        = fmt(cash);
   const el = document.getElementById('nw-change-val');
-  el.textContent = fmtChg(change)+' ('+fmtPct(change/last*100)+')';
+  el.textContent = last ? fmtChg(change)+' ('+fmtPct(change/last*100)+')' : '—';
   el.className   = 'nw-change-val '+(change>=0?'up':'dn');
 }
 
 function renderHome() {
   const h    = FINANCE.home;
   const eq   = h.current_value - h.mortgage_balance;
-  const appr = ((h.current_value - h.purchase_price)/h.purchase_price)*100;
+  const appr = h.purchase_price ? ((h.current_value - h.purchase_price)/h.purchase_price)*100 : 0;
   document.getElementById('home-value').textContent        = fmt(h.current_value);
   document.getElementById('home-purchase').textContent     = fmt(h.purchase_price);
   document.getElementById('home-mortgage').textContent     = fmt(h.mortgage_balance);
@@ -497,18 +520,20 @@ function closeModal() { document.getElementById('editModal').classList.remove('o
 // ── SUPABASE CONFIG ───────────────────────────────────────
 const SB_URL = 'https://urqcldfagszngbxtdmck.supabase.co';
 const SB_KEY = 'sb_publishable_2_QTJRjxaZ7QcUdfJB03FA_2ljD_bSo';
-const SB_HEADERS = {
-  'Content-Type': 'application/json',
-  'apikey': SB_KEY,
-  'Authorization': 'Bearer ' + SB_KEY,
-  'Prefer': 'return=representation'
-};
+// Finance data is only readable by the signed-in owner (RLS on finance_snapshots).
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+async function authHeaders(extra = {}) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) throw new Error('Not signed in');
+  return { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + session.access_token, ...extra };
+}
 
 // ── SUPABASE HELPERS ──────────────────────────────────────
 async function sbInsert(table, row) {
   const res = await fetch(`${SB_URL}/rest/v1/${table}`, {
     method: 'POST',
-    headers: SB_HEADERS,
+    headers: await authHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
     body: JSON.stringify(row)
   });
   if (!res.ok) throw new Error(await res.text());
@@ -517,10 +542,32 @@ async function sbInsert(table, row) {
 
 async function sbSelect(table, query = '') {
   const res = await fetch(`${SB_URL}/rest/v1/${table}?${query}`, {
-    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    headers: await authHeaders()
   });
   if (!res.ok) throw new Error(await res.text());
   return res.json();
+}
+
+// ── SIGN IN / OUT ─────────────────────────────────────────
+async function signIn() {
+  const btn = document.getElementById('login-btn');
+  const err = document.getElementById('login-error');
+  err.textContent = '';
+  btn.textContent = 'Signing in…'; btn.disabled = true;
+  const { error } = await sb.auth.signInWithPassword({
+    email:    document.getElementById('login-email').value.trim(),
+    password: document.getElementById('login-password').value
+  });
+  btn.textContent = 'Sign in'; btn.disabled = false;
+  if (error) { err.textContent = error.message; return; }
+  document.getElementById('login-password').value = '';
+  unlockAndLoad();
+}
+
+async function signOut() {
+  await sb.auth.signOut();
+  try { localStorage.removeItem(FINANCE_KEY); } catch(e) {}
+  location.reload();
 }
 
 // ── LOCAL FALLBACK (localStorage) ────────────────────────
@@ -689,21 +736,11 @@ function applyEdits() {
 })();
 
 // ── INIT ──────────────────────────────────────────────────
-(async function init() {
-  // Test Supabase connection on load — check browser console for result
-  try {
-    const test = await fetch(`${SB_URL}/rest/v1/finance_snapshots?limit=1`, {
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
-    });
-    if (test.ok) {
-      console.log('✓ Supabase connected · status', test.status);
-    } else {
-      const txt = await test.text();
-      console.warn('✗ Supabase error · status', test.status, txt);
-    }
-  } catch(e) {
-    console.warn('✗ Supabase unreachable:', e.message);
-  }
+let loaded = false;
+async function unlockAndLoad() {
+  if (loaded) return;
+  loaded = true;
+  document.body.classList.remove('locked');
 
   await loadFinance();
   renderAccounts();
@@ -717,6 +754,12 @@ function applyEdits() {
 
   fetchCrypto();
   fetchFearGreed();
+}
+
+(async function init() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) unlockAndLoad();
+  else document.getElementById('login-email').focus();
 })();
 </script>
 </body>

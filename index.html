@@ -993,10 +993,18 @@ if (nr) {
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
   const el  = document.getElementById('dd-nw');
   try {
+    // finance_snapshots is owner-only: use the session saved by finance.html's sign-in.
+    let token = null;
+    try {
+      const s = JSON.parse(localStorage.getItem('sb-urqcldfagszngbxtdmck-auth-token'));
+      if (s && s.access_token && s.expires_at * 1000 > Date.now()) token = s.access_token;
+    } catch(e) {}
+    if (!token) throw new Error('Not signed in');
     const res  = await fetch(
       `${SB_URL}/rest/v1/finance_snapshots?order=created_at.desc&limit=1&select=net_worth,central_bank,vanguard,fidelity,bitcoin,ethereum,home_value,mortgage,other_liabilities`,
-      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } }
+      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } }
     );
+    if (!res.ok) throw new Error(await res.text());
     const rows = await res.json();
     if (rows && rows.length > 0) {
       const r = rows[0];
