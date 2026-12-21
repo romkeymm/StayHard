@@ -967,7 +967,7 @@
     <div class="mbars-wrap" id="mbars"></div>
     <div style="display:flex;gap:3px" id="mlbls"></div>
     <div style="display:flex;align-items:baseline;gap:8px;margin-top:10px">
-      <span class="big-num" id="ytotal" style="font-size:40px">1169.1</span>
+      <span class="big-num" id="ytotal" style="font-size:40px">1380.8</span>
       <span style="font-size:12px;color:var(--text3)">total miles</span>
     </div>
   </div>
@@ -982,28 +982,28 @@
   <div class="panel">
     <div class="ptitle">Heart rate variability</div>
     <div class="chart-wrap" style="height:90px"><canvas id="hrvChart" role="img" aria-label="HRV trend 50-59ms over last 12 months">HRV ranging 50-59ms.</canvas></div>
-    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Nov '26</span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Dec '26</span></div>
     <div style="display:flex;gap:6px;margin-top:10px">
-      <div class="mini-stat" style="flex:1"><div class="msl">Current</div><div class="msv yel">59.8</div></div>
-      <div class="mini-stat" style="flex:1"><div class="msl">Best</div><div class="msv grn">58.8</div></div>
+      <div class="mini-stat" style="flex:1"><div class="msl">Current</div><div class="msv yel">54.6</div></div>
+      <div class="mini-stat" style="flex:1"><div class="msl">Best</div><div class="msv grn">59.8</div></div>
     </div>
   </div>
   <div class="panel">
     <div class="ptitle">HR recovery (1-min drop)</div>
-    <div class="chart-wrap" style="height:90px"><canvas id="hrrChart" role="img" aria-label="HR recovery improving from 35 to 43 bpm drop">HR recovery improving 35→43 bpm drop.</canvas></div>
-    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Nov '26</span></div>
+    <div class="chart-wrap" style="height:90px"><canvas id="hrrChart" role="img" aria-label="HR recovery, 1-minute drop, May 2025 to Dec 2026">HR recovery trend May 2025 to Dec 2026.</canvas></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Dec '26</span></div>
     <div style="display:flex;gap:6px;margin-top:10px">
-      <div class="mini-stat" style="flex:1"><div class="msl">Current</div><div class="msv prp">43.2</div></div>
+      <div class="mini-stat" style="flex:1"><div class="msl">Current</div><div class="msv prp">41.4</div></div>
       <div class="mini-stat" style="flex:1"><div class="msl">Best</div><div class="msv grn">43.2</div></div>
     </div>
   </div>
   <div class="panel">
     <div class="ptitle">Resting heart rate</div>
-    <div class="chart-wrap" style="height:90px"><canvas id="rhrChart" role="img" aria-label="Resting HR declining from 63 to 60 as fitness improves">Resting HR declining from 63 to 60 bpm.</canvas></div>
-    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>Nov '24</span><span>Nov '26</span></div>
+    <div class="chart-wrap" style="height:90px"><canvas id="rhrChart" role="img" aria-label="Resting heart rate, Nov 2024 to Dec 2026">Resting heart rate trend Nov 2024 to Dec 2026.</canvas></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>Nov '24</span><span>Dec '26</span></div>
     <div style="display:flex;gap:6px;margin-top:10px">
-      <div class="mini-stat" style="flex:1"><div class="msl">Current</div><div class="msv blu">61</div></div>
-      <div class="mini-stat" style="flex:1"><div class="msl">Best</div><div class="msv grn">58</div></div>
+      <div class="mini-stat" style="flex:1"><div class="msl">Current</div><div class="msv blu">64</div></div>
+      <div class="mini-stat" style="flex:1"><div class="msl">Best</div><div class="msv grn">52</div></div>
     </div>
   </div>
 </div>
@@ -1012,24 +1012,116 @@
 <div class="grid-gap g2">
   <div class="panel">
     <div class="ptitle">Running form — ground contact time</div>
-    <div class="chart-wrap" style="height:80px"><canvas id="gctChart" role="img" aria-label="Ground contact time dropping from 239ms to 223ms">Ground contact time dropping 239→223ms.</canvas></div>
-    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Nov '26</span></div>
+    <div class="chart-wrap" style="height:80px"><canvas id="gctChart" role="img" aria-label="Ground contact time, May 2025 to Dec 2026">Ground contact time trend May 2025 to Dec 2026.</canvas></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Dec '26</span></div>
     <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px">
-      <span class="big-num" style="font-size:32px;color:var(--text)">223</span>
+      <span class="big-num" style="font-size:32px;color:var(--text)">236</span>
       <span style="font-size:10px;color:var(--text3)">ms · lower = more efficient</span>
     </div>
   </div>
   <div class="panel">
     <div class="ptitle">Running form — stride length</div>
-    <div class="chart-wrap" style="height:80px"><canvas id="strideChart" role="img" aria-label="Stride length improving from 1.03m to 1.14m">Stride length improving 1.03→1.14m.</canvas></div>
-    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Nov '26</span></div>
+    <div class="chart-wrap" style="height:80px"><canvas id="strideChart" role="img" aria-label="Stride length, May 2025 to Dec 2026">Stride length trend May 2025 to Dec 2026.</canvas></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-size:8px;color:var(--text4)"><span>May '25</span><span>Dec '26</span></div>
     <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px">
-      <span class="big-num" style="font-size:32px;color:var(--text)">1.14</span>
-      <span style="font-size:10px;color:var(--text3)">m avg · Apr 2026</span>
+      <span class="big-num" style="font-size:32px;color:var(--text)">1.05</span>
+      <span style="font-size:10px;color:var(--text3)">m avg · Dec 2026</span>
     </div>
   </div>
 </div>
 
+
+
+<!-- SECTION: MARATHON TRAINING PLAN -->
+<div class="section-label">Training Plan · Dec 2025 – Apr 2026 (completed)</div>
+
+<!-- Plan hero: current week + week selector -->
+<div class="grid-gap g13">
+
+  <!-- LEFT: Week schedule -->
+  <div class="panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="ptitle" style="margin-bottom:0">Plan Week</div>
+      <select id="plan-week-select" style="width:auto;margin-bottom:0;font-size:11px;padding:4px 6px"></select>
+    </div>
+
+    <!-- Week date label -->
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--text3);margin-bottom:10px" id="plan-week-date"></div>
+
+    <!-- 7-day grid -->
+    <div class="week-grid" id="plan-week-grid"></div>
+
+    <!-- Weekly total + progress bar -->
+    <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px">
+      <span class="big-num" id="plan-weekly-miles" style="font-size:36px;color:var(--red)">—</span>
+      <span style="font-size:11px;color:var(--text3)">miles this week</span>
+    </div>
+    <div class="progress-outer" style="height:4px;margin-top:6px">
+      <div class="progress-inner" id="plan-week-bar" style="width:0%"></div>
+    </div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--text4);margin-top:4px" id="plan-week-bar-lbl"></div>
+  </div>
+
+  <!-- RIGHT: Macros for selected week -->
+  <div class="panel">
+    <div class="ptitle">Daily Nutrition Target</div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:16px">
+      <span class="big-num" id="plan-cals" style="font-size:40px;color:var(--yellow)">—</span>
+      <span style="font-size:11px;color:var(--text3)">kcal / day</span>
+    </div>
+    <div class="calrow" id="plan-macro-row"></div>
+    <div class="macro-bar" id="plan-macro-bar" style="margin-top:12px;height:6px"></div>
+    <div style="display:flex;gap:14px;margin-top:6px;font-size:9px;color:var(--text4)">
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#4a9eff;margin-right:4px;vertical-align:middle"></span>Carbs 55%</span>
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#00e676;margin-right:4px;vertical-align:middle"></span>Protein 17%</span>
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#ff7043;margin-right:4px;vertical-align:middle"></span>Fat 28%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Plan mileage progression chart + plan list -->
+<div class="grid-gap g2">
+
+  <!-- Mileage progression bar chart -->
+  <div class="panel">
+    <div class="ptitle">Weekly Mileage Progression</div>
+    <div class="chart-wrap" style="height:160px">
+      <canvas id="planMileageChart" role="img" aria-label="Weekly mileage progression across 19 training weeks">Weekly mileage by training week.</canvas>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <div class="mini-stat" style="flex:1"><div class="msl">Peak Week</div><div class="msv red" id="plan-peak-wk">40</div></div>
+      <div class="mini-stat" style="flex:1"><div class="msl">Total Miles</div><div class="msv yel" id="plan-total-miles">461</div></div>
+      <div class="mini-stat" style="flex:1"><div class="msl">Race Week</div><div class="msv grn">Apr 11-17</div></div>
+    </div>
+  </div>
+
+  <!-- Full plan list -->
+  <div class="panel">
+    <div class="ptitle">Full Plan Schedule</div>
+    <div class="plan-list" id="plan-full-list"></div>
+  </div>
+</div>
+
+<!-- VO2 Max multi-year trend -->
+<div class="grid-gap g2">
+  <div class="panel">
+    <div class="ptitle">VO2 Max — Monthly by Year</div>
+    <div class="chart-wrap" style="height:180px">
+      <canvas id="vo2MultiYearChart" role="img" aria-label="VO2 max by month across 2022-2026">VO2 max monthly trend 2022-2026.</canvas>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:8px;font-size:9px;color:var(--text4);flex-wrap:wrap">
+      <span><span style="display:inline-block;width:18px;height:2px;background:#ff2d20;margin-right:4px;vertical-align:middle"></span>2026</span>
+      <span><span style="display:inline-block;width:18px;height:2px;background:#ffd600;margin-right:4px;vertical-align:middle"></span>2025</span>
+      <span><span style="display:inline-block;width:18px;height:2px;background:#4a9eff;margin-right:4px;vertical-align:middle"></span>2024</span>
+      <span><span style="display:inline-block;width:18px;height:2px;background:#00e676;margin-right:4px;vertical-align:middle"></span>2023</span>
+      <span><span style="display:inline-block;width:18px;height:2px;background:#888;margin-right:4px;vertical-align:middle"></span>2022</span>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Annual Mileage vs VO2 Max</div>
+    <div style="display:flex;flex-direction:column;gap:8px" id="vo2-mileage-compare"></div>
+  </div>
+</div>
 
 
 <div style="height:40px"></div>
@@ -1037,37 +1129,36 @@
 <script>
 // ─── DATA ───────────────────────────────────────────────────
 
-const VO2_MONTHS = ['Jun 21','Jul 21','Aug 21','Sep 21','Oct 21','Nov 21','Dec 21','Jan 22','Feb 22','Mar 22','Apr 22','May 22','Jun 22','Jul 22','Aug 22','Sep 22','Oct 22','Nov 22','Dec 22','Jan 23','Feb 23','Mar 23','Apr 23','May 23','Jun 23','Jul 23','Aug 23','Sep 23','Oct 23','Nov 23','Dec 23','Jan 24','Feb 24','Mar 24','Apr 24','May 24','Jun 24','Jul 24','Aug 24','Sep 24','Oct 24','Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26'];
-const VO2_AVG = [37.5,38.1,38.8,39.2,39.8,40.2,40.5,41.0,41.8,42.3,42.0,42.5,43.1,43.0,42.8,42.5,43.2,43.8,44.1,44.8,45.2,45.6,46.0,46.3,46.8,47.0,46.5,47.2,47.5,48.1,48.0,48.2,48.5,48.8,49.0,49.2,48.9,48.0,46.9,46.2,44.8,49.5,50.1,49.7,49.7,50.6,49.9,50.4,51.6,52.4,52.0,53.0,55.2,56.0,56.5,55.0,54.3,56.3,56.5,55.8,54.5,52.0,54.7,54.1,54.7,54.6];
-const VO2_MAX = [37.5,38.5,39.2,39.8,40.5,41.0,41.2,42.0,42.8,43.5,42.8,43.2,44.0,43.8,43.5,43.2,44.0,44.5,45.0,45.6,46.0,46.5,46.8,47.0,47.5,47.8,47.2,48.0,48.6,49.0,49.0,49.4,49.5,49.8,50.1,49.5,49.5,48.6,47.2,46.8,46.7,50.1,51.5,51.6,51.1,51.1,50.7,51.2,51.9,53.0,52.4,54.9,55.7,56.4,56.5,55.8,55.1,57.1,57.1,56.4,55.3,54.2,56.0,55.4,55.5,54.6];
+const VO2_MONTHS = ['Jun 21','Jul 21','Aug 21','Sep 21','Oct 21','Nov 21','Dec 21','Jan 22','Feb 22','Mar 22','Apr 22','May 22','Jun 22','Jul 22','Aug 22','Sep 22','Oct 22','Nov 22','Dec 22','Jan 23','Feb 23','Mar 23','Apr 23','May 23','Jun 23','Jul 23','Aug 23','Sep 23','Oct 23','Nov 23','Dec 23','Jan 24','Feb 24','Mar 24','Apr 24','May 24','Jun 24','Jul 24','Aug 24','Sep 24','Oct 24','Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26'];
+const VO2_AVG = [37.50,38.10,38.80,39.20,39.80,40.20,40.50,41.00,41.80,42.30,42.00,42.50,43.10,43.00,42.80,42.50,43.20,43.80,44.10,44.80,45.20,45.60,46.00,46.30,46.80,47.00,46.50,47.20,47.50,48.10,48.00,47.52,47.06,48.74,49.17,49.16,48.94,48.04,46.89,46.21,44.80,49.47,50.10,49.73,49.75,50.59,49.85,50.38,51.56,52.39,52.00,53.03,55.16,55.97,56.48,55.04,54.35,56.32,55.86,55.84,54.50,51.67,54.70,54.09,54.70,54.21,55.30];
+const VO2_MAX = [37.50,38.50,39.20,39.80,40.50,41.00,41.20,42.00,42.80,43.50,42.80,43.20,44.00,43.80,43.50,43.20,44.00,44.50,45.00,45.60,46.00,46.50,46.80,47.00,47.50,47.80,47.20,48.00,48.60,49.00,49.00,48.34,47.52,49.50,49.59,49.49,49.51,48.61,47.23,46.75,46.69,50.07,51.54,51.65,51.06,51.11,50.66,51.25,51.94,52.97,52.44,54.85,55.67,56.39,56.53,55.75,55.11,57.09,57.08,56.36,55.32,54.19,56.01,55.36,55.46,55.06,55.65];
 
-const RECENT_MOS = ['May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26'];
-const HRV_DATA  = [50.9,54.0,55.7,52.8,53.1,56.8,55.5,55.3,52.7,58.8,55.1,55.5,52.3,52.8,53.4,56.7,56.2,59.8,56.6];
-const HRR_DATA  = [35.7,36.1,36.7,38.4,40.0,40.4,41.3,41.2,37.5,37.8,40.8,43.2,43.2,43.2,43.2,43.2,43.2,43.2,43.2];
-const RHR_MOS   = ['Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26'];
-const RHR_DATA  = [60,63,63,63,63,63,59,58,59,59,59,58,59,60,63,61,60,61,61,61,63,61,62,61,61];
-const GCT_DATA  = [237,239,238,230,243,237,236,222,232,227,229,223,223,223,223,223,223,223,223];
-const STR_DATA  = [1.13,1.03,1.03,1.05,1.06,1.09,1.12,1.15,1.10,1.13,1.10,1.14,1.14,1.14,1.14,1.14,1.14,1.14,1.14];
+const RECENT_MOS = ['May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26'];
+const HRV_DATA  = [50.9,54.0,55.7,52.8,53.1,56.8,55.5,55.2,52.8,58.8,55.2,54.4,52.3,53.0,53.2,56.7,56.2,59.8,53.9,54.6];
+const HRR_DATA  = [35.7,36.1,36.7,38.4,40.0,40.4,41.3,41.2,37.5,37.8,40.8,42.1,42.5,40.1,37.4,37.2,38.5,39.5,43.2,41.4];
+const RHR_MOS   = ['Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26'];
+const RHR_DATA  = [66,67,69,69,66,67,65,59,62,60,61,60,62,62,64,61,59,61,61,60,63,61,62,61,62,64];
+const GCT_DATA  = [241,240,241,231,248,241,243,236,232,229,231,229,221,224,231,228,250,237,235,236];
+const STR_DATA  = [1.12,1.04,1.01,1.08,1.06,1.07,1.08,1.12,1.11,1.12,1.08,1.10,1.14,1.13,1.04,1.09,1.05,1.09,1.06,1.05];
 
 const MILEAGE = {
   months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-  2026:[92.87,119.19,120.51,134.87,85.71,106.75,86.64,170.25,97.55,154.8,0,0],
+  2026:[92.88,119.2,120.51,134.87,85.72,106.75,86.65,170.25,97.56,154.81,117.0,94.65],
   2025:[43.13,71.12,74.32,69.79,90.48,122.62,149.10,83.48,93.47,109.13,97.19,55.91],
   2024:[83.53,92.04,130.41,117.55,134.41,131.40,67.86,12.28,12.22,16.35,37.31,35.46],
   2023:[116.85,137.86,128.21,84.81,46.39,96.75,29.46,64.42,80.58,97.57,77.65,85.59],
   2022:[103.34,97.67,58.94,0,0,0,16.56,0,0,57.97,57.43,71.58]
 };
-const YTOTALS = {2026:1169.14,2025:1059.7,2024:870.8,2023:1046.1,2022:463.5};
-const YR_VO2 = {2026:54.8,2025:52.4,2024:48.2,2023:46.4,2022:44.8};
+const YTOTALS = {2026:1380.8,2025:1059.7,2024:870.8,2023:1046.1,2022:463.5};
+const YR_VO2 = {2026:54.9,2025:52.4,2024:48.2,2023:46.4,2022:44.8};
 const YR_RUNS = {2026:null,2025:255,2024:198,2023:213,2022:89};
 
 const RACES = [
   {name:'Market to Market Iowa',date:'2027-05-08',type:'relay',label:'Relay',color:'#4a9eff'},
   {name:'Dam to DSM Half Marathon',date:'2027-06-05',type:'half',label:'13.1 mi',color:'#ff2d20'},
   {name:'Whiterock Ultra 50K',date:'2027-07-24',type:'ultra',label:'50k · 31 mi',color:'#ff7043'},
-  {name:'IMT Des Moines Marathon',date:'2027-10-17',type:'marathon',label:'26.2 mi · Tune-up',color:'#ffd600'},
-  // CIM 2027 date not announced yet; Dec 5 (first Sunday) is a placeholder
-  {name:'California International Marathon',date:'2027-12-05',type:'marathon',label:'26.2 mi · Goal race · Date TBC',color:'#00e676'}
+  {name:'Chicago Marathon',date:'2027-10-10',type:'marathon',label:'26.2 mi · Goal race',color:'#00e676'},
+  {name:'California International Marathon',date:'2027-12-05',type:'marathon',label:'26.2 mi',color:'#4a9eff'}
 ];
 
 // ─── HELPERS ─────────────────────────────────────────────────
@@ -1177,8 +1268,8 @@ mkLine('vo2Chart', VO2_MONTHS, [
 
 mkLine('hrvChart', RECENT_MOS, [{ data:HRV_DATA, borderColor:'#ffd600', borderWidth:2, backgroundColor:'rgba(255,214,0,0.08)', fill:true, tension:0.4 }], 46, 62);
 mkLine('hrrChart', RECENT_MOS, [{ data:HRR_DATA, borderColor:'#bb86fc', borderWidth:2, backgroundColor:'rgba(187,134,252,0.08)', fill:true, tension:0.4 }], 32, 46);
-mkLine('rhrChart', RHR_MOS,    [{ data:RHR_DATA, borderColor:'#4a9eff',  borderWidth:2, backgroundColor:'rgba(74,158,255,0.08)',   fill:true, tension:0.4 }], 55, 67);
-mkLine('gctChart', RECENT_MOS, [{ data:GCT_DATA, borderColor:'#ff7043', borderWidth:2, backgroundColor:'rgba(255,112,67,0.08)',  fill:true, tension:0.4 }], 215, 250);
+mkLine('rhrChart', RHR_MOS,    [{ data:RHR_DATA, borderColor:'#4a9eff',  borderWidth:2, backgroundColor:'rgba(74,158,255,0.08)',   fill:true, tension:0.4 }], 56, 72);
+mkLine('gctChart', RECENT_MOS, [{ data:GCT_DATA, borderColor:'#ff7043', borderWidth:2, backgroundColor:'rgba(255,112,67,0.08)',  fill:true, tension:0.4 }], 215, 255);
 mkLine('strideChart', RECENT_MOS, [{ data:STR_DATA, borderColor:'#00e676', borderWidth:2, backgroundColor:'rgba(0,230,118,0.08)', fill:true, tension:0.4 }], 0.95, 1.25);
 
 // Annual bar chart
@@ -1602,6 +1693,202 @@ async function saveHistResult() {
 }
 
 initRaceHistory();
+
+// ─── MARATHON TRAINING PLAN DATA ────────────────────────────
+
+const PLAN_WEEKS = [
+  { week:1,  date:'Dec 6 - 12',     mon:'Cross', tue:'Rest', wed:3,  thu:3,  fri:3,  sat:'Rest', sun:6,    miles:15,    cals:2627.8, carbG:361.3, protG:111.7, fatG:81.8 },
+  { week:2,  date:'Dec 13 - 19',    mon:'Cross', tue:'Rest', wed:3,  thu:3,  fri:3,  sat:'Rest', sun:7,    miles:16,    cals:2642.1, carbG:363.3, protG:112.3, fatG:82.2 },
+  { week:3,  date:'Dec 20 - 26',    mon:'Cross', tue:'Rest', wed:3,  thu:4,  fri:3,  sat:'Rest', sun:5,    miles:15,    cals:2627.8, carbG:361.3, protG:111.7, fatG:81.8 },
+  { week:4,  date:'Dec 27 - Jan 2', mon:'Cross', tue:'Rest', wed:3,  thu:4,  fri:3,  sat:'Rest', sun:9,    miles:19,    cals:2685.0, carbG:369.2, protG:114.1, fatG:83.5 },
+  { week:5,  date:'Jan 3 - 9',      mon:'Cross', tue:'Rest', wed:3,  thu:5,  fri:3,  sat:'Rest', sun:10,   miles:21,    cals:2713.5, carbG:373.1, protG:115.3, fatG:84.4 },
+  { week:6,  date:'Jan 10 - 16',    mon:'Cross', tue:'Rest', wed:3,  thu:5,  fri:3,  sat:'Rest', sun:7,    miles:18,    cals:2670.7, carbG:367.2, protG:113.5, fatG:83.1 },
+  { week:7,  date:'Jan 17 - 23',    mon:'Cross', tue:'Rest', wed:3,  thu:6,  fri:3,  sat:'Rest', sun:12,   miles:24,    cals:2756.4, carbG:379.0, protG:117.1, fatG:85.8 },
+  { week:8,  date:'Jan 23 - 30',    mon:'Cross', tue:'Rest', wed:3,  thu:6,  fri:3,  sat:'Rest', sun:'Rest',miles:25.1, cals:2772.1, carbG:381.2, protG:117.8, fatG:86.2 },
+  { week:9,  date:'Jan 31 - Feb 6', mon:13.1,    tue:'Rest', wed:3,  thu:7,  fri:4,  sat:'Rest', sun:10,   miles:24,    cals:2756.4, carbG:379.0, protG:117.1, fatG:85.8 },
+  { week:10, date:'Feb 7 - 13',     mon:'Cross', tue:'Rest', wed:3,  thu:7,  fri:4,  sat:'Rest', sun:15,   miles:29,    cals:2827.8, carbG:388.8, protG:120.2, fatG:88.0 },
+  { week:11, date:'Feb 13 - 20',    mon:'Cross', tue:'Rest', wed:4,  thu:8,  fri:4,  sat:'Rest', sun:16,   miles:32,    cals:2870.7, carbG:394.7, protG:122.0, fatG:89.3 },
+  { week:12, date:'Feb 21 - 27',    mon:'Cross', tue:'Rest', wed:4,  thu:8,  fri:5,  sat:'Rest', sun:12,   miles:29,    cals:2827.8, carbG:388.8, protG:120.2, fatG:88.0 },
+  { week:13, date:'Feb 28 - Mar 6', mon:'Cross', tue:'Rest', wed:4,  thu:9,  fri:5,  sat:'Rest', sun:18,   miles:36,    cals:2927.8, carbG:402.6, protG:124.4, fatG:91.1 },
+  { week:14, date:'Mar 7 - 13',     mon:'Cross', tue:'Rest', wed:5,  thu:9,  fri:5,  sat:'Rest', sun:14,   miles:33,    cals:2885.0, carbG:396.7, protG:122.6, fatG:89.8 },
+  { week:15, date:'Mar 14 - 20',    mon:'Cross', tue:'Rest', wed:5,  thu:10, fri:5,  sat:'Rest', sun:20,   miles:40,    cals:2985.0, carbG:410.4, protG:126.9, fatG:92.9 },
+  { week:16, date:'Mar 21 - 27',    mon:'Cross', tue:'Rest', wed:5,  thu:8,  fri:4,  sat:'Rest', sun:12,   miles:29,    cals:2827.8, carbG:388.8, protG:120.2, fatG:88.0 },
+  { week:17, date:'Mar 28 - Apr 3', mon:'Cross', tue:'Rest', wed:4,  thu:6,  fri:3,  sat:'Rest', sun:8,    miles:21,    cals:2713.5, carbG:373.1, protG:115.3, fatG:84.4 },
+  { week:18, date:'Apr 4 - 10',     mon:'Cross', tue:'Rest', wed:3,  thu:4,  fri:2,  sat:'Rest', sun:'Rest',miles:9,   cals:2542.1, carbG:349.5, protG:108.0, fatG:79.1 },
+  { week:19, date:'Apr 11 - 17',    mon:'MARATHON',tue:'-', wed:'-', thu:'-', fri:'-',sat:'-',   sun:'-',  miles:26.21, cals:2788.0, carbG:383.3, protG:118.5, fatG:86.7 }
+];
+
+const PLAN_MAX_MILES = Math.max(...PLAN_WEEKS.map(w => w.miles));
+const PLAN_TOTAL = PLAN_WEEKS.reduce((a,w) => a + w.miles, 0);
+
+// Determine current week by date
+(function() {
+  const weekStart = new Date('2025-12-06');
+  const now = new Date(); now.setHours(0,0,0,0);
+  const msPerWeek = 7 * 86400000;
+  const planOver = (now - weekStart) / msPerWeek >= PLAN_WEEKS.length;
+  const weekIdx = planOver
+    ? PLAN_WEEKS.findIndex(w => w.miles === PLAN_MAX_MILES)
+    : Math.min(Math.max(0, Math.floor((now - weekStart) / msPerWeek)), PLAN_WEEKS.length - 1);
+
+  // Build week selector
+  const sel = document.getElementById('plan-week-select');
+  PLAN_WEEKS.forEach((w, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = 'Wk ' + w.week + ' — ' + w.date;
+    if (i === weekIdx) opt.selected = true;
+    sel.appendChild(opt);
+  });
+
+  function renderPlanWeek(idx) {
+    const w = PLAN_WEEKS[idx];
+    document.getElementById('plan-week-date').textContent = w.date;
+    document.getElementById('plan-weekly-miles').textContent = w.miles;
+    const pct = (w.miles / PLAN_MAX_MILES * 100).toFixed(0);
+    document.getElementById('plan-week-bar').style.width = pct + '%';
+    document.getElementById('plan-week-bar-lbl').textContent = pct + '% of peak week (' + PLAN_MAX_MILES + ' mi)';
+
+    // Day grid
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const vals  = [w.mon, w.tue, w.wed, w.thu, w.fri, w.sat, w.sun];
+    const grid  = document.getElementById('plan-week-grid');
+    grid.innerHTML = '';
+    days.forEach((d, i) => {
+      const v = vals[i];
+      let cls = 'wday-val';
+      const isNum = typeof v === 'number';
+      const isRace = v === 'MARATHON' || (typeof v === 'number' && v === 13.1);
+      const isCross = v === 'Cross';
+      if (isRace)  cls += ' race';
+      else if (isCross) cls += ' cross';
+      else if (isNum) cls += ' run';
+      const disp = v === '-' || v === 'Rest' ? v : (isCross ? 'XT' : (isRace && v === 'MARATHON' ? '26.2' : v));
+      grid.innerHTML += `<div class="wday"><div class="wday-lbl">${d}</div><div class="${cls}">${disp}</div></div>`;
+    });
+
+    // Macros
+    document.getElementById('plan-cals').textContent = Math.round(w.cals).toLocaleString();
+    const macroRow = document.getElementById('plan-macro-row');
+    macroRow.innerHTML = `
+      <div class="cbox"><div class="cl">Carbs (g)</div><div class="cv blu">${Math.round(w.carbG)}</div></div>
+      <div class="cbox"><div class="cl">Protein (g)</div><div class="cv grn">${Math.round(w.protG)}</div></div>
+      <div class="cbox"><div class="cl">Fat (g)</div><div class="cv org">${Math.round(w.fatG)}</div></div>`;
+    document.getElementById('plan-macro-bar').innerHTML =
+      `<div style="flex:55;background:#4a9eff"></div><div style="flex:17;background:#00e676"></div><div style="flex:28;background:#ff7043"></div>`;
+  }
+
+  renderPlanWeek(weekIdx);
+  sel.addEventListener('change', () => renderPlanWeek(+sel.value));
+
+  // Full plan list
+  const list = document.getElementById('plan-full-list');
+  PLAN_WEEKS.forEach((w, i) => {
+    const isActive = i === weekIdx;
+    const div = document.createElement('div');
+    div.className = 'plan-row' + (isActive ? ' cw' : '');
+    const isRaceWk = w.mon === 'MARATHON';
+    div.innerHTML = `<span class="pwn">${w.week}</span><span class="pdate">${w.date}</span>
+      <span class="pmiles" style="color:${isRaceWk?'#ffd600':isActive?'var(--red)':'#888'}">${isRaceWk?'Race':''}${isRaceWk?'':w.miles+' mi'}</span>`;
+    list.appendChild(div);
+  });
+})();
+
+// ─── PLAN MILEAGE CHART ──────────────────────────────────────
+
+(function() {
+  const ctx = document.getElementById('planMileageChart').getContext('2d');
+  const miles = PLAN_WEEKS.map(w => w.miles);
+  const maxVal = PLAN_MAX_MILES;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: PLAN_WEEKS.map(w => 'W'+w.week),
+      datasets: [{
+        data: miles,
+        backgroundColor: miles.map((v,i) => {
+          if (PLAN_WEEKS[i].mon === 'MARATHON') return '#ffd600';
+          if (v === maxVal) return '#ff2d20';
+          return '#2a2a2a';
+        }),
+        borderRadius: 2
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{ backgroundColor:'#1a1a1a', titleColor:'#888', bodyColor:'#fff', borderColor:'#333', borderWidth:1,
+        callbacks:{ label: c => c.parsed.y + ' miles' } } },
+      scales: {
+        x: { grid:{display:false}, ticks:{color:'#555',font:{family:'Barlow Condensed',size:9,weight:'700'}}, border:{display:false} },
+        y: { grid:{color:'#141414'}, ticks:{color:'#444',font:{family:'Barlow Condensed',size:10},maxTicksLimit:5}, border:{display:false}, min:0 }
+      }
+    }
+  });
+  document.getElementById('plan-peak-wk').textContent = maxVal + ' mi';
+  document.getElementById('plan-total-miles').textContent = PLAN_TOTAL.toFixed(0) + ' mi';
+})();
+
+// ─── VO2 MULTI-YEAR CHART ────────────────────────────────────
+
+(function() {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const vo2Data = {
+    2026: [54.5,55.1,56.7,55.6,55,54.7,51.7,55.8,53.8,55.5,55.1,null],
+    2025: [47.4,51,50.7,49.8,51.1,51.9,51.8,51.4,54.9,55.6,56.4,56.5],
+    2024: [47.6,47.5,49.5,49.4,49.1,48,47.7,46.7,44.8,46.7,49.9,51.4],
+    2023: [44.8,45.9,46.1,47.6,44.4,45.8,45.4,44.8,48.4,48.3,48.4,46.8],
+    2022: [44.2,46.4,46.3,46,46.3,46.1,null,null,42,43.3,42.5,44.5]
+  };
+  const colors = { 2026:'#ff2d20', 2025:'#ffd600', 2024:'#4a9eff', 2023:'#00e676', 2022:'#888' };
+  const ctx = document.getElementById('vo2MultiYearChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: Object.entries(vo2Data).reverse().map(([yr, data]) => ({
+        label: yr,
+        data,
+        borderColor: colors[yr],
+        borderWidth: yr === '2026' ? 2.5 : 1.5,
+        backgroundColor: 'transparent',
+        tension: 0.4,
+        pointRadius: 2,
+        pointHoverRadius: 4,
+        spanGaps: false
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{ backgroundColor:'#1a1a1a', titleColor:'#888', bodyColor:'#fff', borderColor:'#333', borderWidth:1 } },
+      scales: {
+        x: { grid:{color:'#141414'}, ticks:{color:'#555',font:{family:'Barlow Condensed',size:10}}, border:{display:false} },
+        y: { grid:{color:'#141414'}, ticks:{color:'#444',font:{family:'Barlow Condensed',size:10},maxTicksLimit:5}, border:{display:false}, min:42, max:58 }
+      }
+    }
+  });
+
+  // Annual compare table
+  const compareEl = document.getElementById('vo2-mileage-compare');
+  const annualVo2 = { 2026:55.6, 2025:52.4, 2024:48.2, 2023:46.4, 2022:44.8 };
+  const annualMi  = { 2026:1380.8, 2025:1059.7, 2024:870.8, 2023:1046.1, 2022:463.5 };
+  [2026,2025,2024,2023,2022].forEach(yr => {
+    const mi = annualMi[yr]; const v2 = annualVo2[yr];
+    const miPct = (mi / annualMi[2025] * 100).toFixed(0);
+    const v2Pct = ((v2 - 44) / (57 - 44) * 100).toFixed(0);
+    compareEl.innerHTML += `<div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:${colors[yr]}">${yr}</span>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--text3)">${mi.toFixed(0)} mi · VO2 ${v2}</span>
+      </div>
+      <div style="display:flex;gap:4px">
+        <div style="flex:1;height:4px;background:#1a1a1a;border-radius:2px;overflow:hidden"><div style="height:100%;width:${miPct}%;background:${colors[yr]};border-radius:2px"></div></div>
+        <div style="flex:1;height:4px;background:#1a1a1a;border-radius:2px;overflow:hidden"><div style="height:100%;width:${v2Pct}%;background:${colors[yr]};opacity:0.5;border-radius:2px"></div></div>
+      </div>
+    </div>`;
+  });
+  compareEl.innerHTML += `<div style="display:flex;gap:14px;margin-top:4px;font-size:9px;color:var(--text4)">
+    <span style="flex:1">Miles</span><span style="flex:1">VO2 Max</span></div>`;
+})();
 
 // ─── SCROLL REVEAL ────────────────────────────────────────────
 

@@ -56,7 +56,13 @@ def parse(path):
     samples = defaultdict(list)          # key -> [(date, value)]
     runs = []                            # (date, miles)
     minutes_by_day = defaultdict(float)  # all workouts, for training load
-    for _, el in ET.iterparse(open_xml(path), events=("end",)):
+    # Keep a handle on the root and empty it as we go; otherwise ElementTree holds every
+    # parsed element and a multi-GB export runs out of memory.
+    ctx = ET.iterparse(open_xml(path), events=("start", "end"))
+    _, root = next(ctx)
+    for event, el in ctx:
+        if event == "start":
+            continue
         if el.tag == "Record":
             key = QTY.get(el.get("type"))
             if key:
@@ -75,6 +81,8 @@ def parse(path):
             el.clear()
         elif el.tag != "WorkoutStatistics":
             el.clear()
+        if el.tag in ("Record", "Workout"):
+            root.clear()
     return samples, runs, minutes_by_day
 
 

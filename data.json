@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-10",
+  "updated": "2026-12-21",
   "athlete": "Matt",
   "next_race": {
     "name": "Market to Market Iowa",
@@ -9,47 +9,52 @@
     "distance": "Relay"
   },
   "fitness": {
-    "as_of": "2026-10-31",
-    "vo2_max": 54.7,
+    "as_of": "2026-12-21",
+    "vo2_max": 55.3,
     "vo2_max_peak": 57.1,
-    "resting_hr": 61,
-    "hrv": 60,
-    "hr_recovery": null,
-    "readiness_score": null,
-    "readiness_label": null,
-    "readiness_color": null,
-    "readiness_inputs": null
+    "resting_hr": 64,
+    "hrv": 55,
+    "hr_recovery": 41,
+    "readiness_score": 49,
+    "readiness_label": "Rest Day",
+    "readiness_color": "red",
+    "readiness_inputs": {
+      "hrv_7d": 54,
+      "rhr_7d": 64,
+      "tsb": 0.4,
+      "atl": 63.9
+    }
   },
   "training": {
     "year": 2026,
-    "runs_ytd": null,
-    "miles_ytd": 1169.1,
+    "runs_ytd": 247,
+    "miles_ytd": 1380.8,
+    "miles_2026": 1380.8,
     "monthly_miles": [
-      92.87,
-      119.19,
+      92.88,
+      119.2,
       120.51,
       134.87,
-      85.71,
+      85.72,
       106.75,
-      86.64,
+      86.65,
       170.25,
-      97.55,
-      154.8,
-      0,
-      0
+      97.56,
+      154.81,
+      117.0,
+      94.65
     ],
-    "ctl": null,
-    "atl": null,
-    "tsb": null,
-    "miles_2026": 1169.1,
     "last_month": {
-      "label": "Oct",
+      "label": "Nov",
       "year": 2026,
-      "miles": 154.8,
-      "prev_label": "Sep",
-      "prev_miles": 97.6,
-      "change_pct": 59
-    }
+      "miles": 117.0,
+      "prev_label": "Oct",
+      "prev_miles": 154.8,
+      "change_pct": -24
+    },
+    "ctl": 64.4,
+    "atl": 63.9,
+    "tsb": 0.4
   },
   "races": [
     {
@@ -71,9 +76,9 @@
       "distance": "50k"
     },
     {
-      "name": "IMT Des Moines Marathon",
-      "short": "IMT DSM",
-      "date": "2027-10-17",
+      "name": "Chicago Marathon",
+      "short": "Chicago",
+      "date": "2027-10-10",
       "distance": "26.2 mi"
     },
     {
