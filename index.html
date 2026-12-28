@@ -720,10 +720,7 @@ body {
   max-width: 62vw;
   fill: var(--lime);
   pointer-events: none;
-  animation: boltFlash 0.4s linear;
 }
-/* lightning: on, off, on. No movement. */
-@keyframes boltFlash { 0%, 17% { opacity: 1; } 18%, 38% { opacity: 0.1; } 39%, 55% { opacity: 1; } 56%, 68% { opacity: 0.45; } 69%, 100% { opacity: 1; } }
 .hero-date-time { background: #000; padding: 10px 14px; }
 .hero-time {
   font: italic 700 22px/1 var(--athletic);
@@ -736,7 +733,9 @@ body {
   font-size: clamp(56px, min(8.4vw, 18vh), 136px);
   line-height: 0.86; letter-spacing: -0.012em; color: #fff; white-space: nowrap;
 }
-.hero-headline svg { display: inline-block; height: 0.98em; width: auto; aspect-ratio: 66.4 / 74.8; margin: -0.2em -0.1em -0.16em 0.07em; vertical-align: baseline; fill: none; stroke: var(--lime); stroke-width: 4; overflow: visible; }
+.hero-headline svg { display: inline-block; height: 0.98em; width: auto; aspect-ratio: 66.4 / 74.8; margin: -0.2em -0.1em -0.16em 0.07em; vertical-align: baseline; fill: var(--lime); fill-opacity: 0; stroke: var(--lime); stroke-width: 4; overflow: visible; animation: boltStrike 0.9s ease-out 0.35s; }
+/* the outline fills like a strike, then settles back to an outline */
+@keyframes boltStrike { 0% { fill-opacity: 0; } 8% { fill-opacity: 1; } 22% { fill-opacity: 0.15; } 32% { fill-opacity: 1; } 100% { fill-opacity: 0; } }
 .hero .bookmark-bar { gap: 8px; }
 .hero .bookmark {
   min-height: 40px; padding: 6px 14px; gap: 8px;
@@ -767,7 +766,7 @@ body {
   .hero-scroll-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bolt { animation: none; }
+  .hero-headline svg { animation: none; }
 }
 </style>
 </head>
