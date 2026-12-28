@@ -104,8 +104,6 @@ body {
   color: var(--red);
   text-transform: uppercase;
   margin-bottom: 16px;
-  opacity: 0;
-  animation: fadeUp 0.6s ease 0.2s forwards;
 }
 
 .hero-headline {
@@ -116,8 +114,6 @@ body {
   letter-spacing: -2px;
   text-transform: uppercase;
   color: var(--white);
-  opacity: 0;
-  animation: fadeUp 0.7s ease 0.35s forwards;
 }
 
 .hero-scroll-hint {
@@ -156,8 +152,6 @@ body {
 .stats-bar {
   display: flex;
   gap: 32px;
-  opacity: 0;
-  animation: fadeUp 0.7s ease 0.8s forwards;
 }
 
 .stat-item {}
@@ -184,8 +178,6 @@ body {
   align-items: center;
   gap: 4px;
   flex-wrap: wrap;
-  opacity: 0;
-  animation: fadeUp 0.6s ease 0.7s forwards;
 }
 
 .bookmark {
@@ -544,18 +536,7 @@ body {
 .hero-left {}
 
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1);
-}
-
-.reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ── GOAL MODAL ──────────────────────────────────────────── */
 .g-modal-overlay {
@@ -747,9 +728,10 @@ body {
   max-width: 62vw;
   fill: var(--lime);
   pointer-events: none;
-  animation: boltStrike 0.45s steps(3, end) both;
+  animation: boltFlash 0.4s linear;
 }
-@keyframes boltStrike { from { opacity: 0.15; transform: translateY(-6%); } }
+/* lightning: on, off, on. No movement. */
+@keyframes boltFlash { 0%, 17% { opacity: 1; } 18%, 38% { opacity: 0.1; } 39%, 55% { opacity: 1; } 56%, 68% { opacity: 0.45; } 69%, 100% { opacity: 1; } }
 .hero-logo {
   font-family: 'League Spartan', 'Arial Black', sans-serif;
   font-size: 24px; letter-spacing: -0.01em; line-height: 1; color: #fff;
@@ -798,8 +780,7 @@ body {
   .hero-scroll-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bolt, .hero-scroll-line { animation: none; }
-  .hero-greeting, .hero-headline, .hero .bookmark-bar, .hero .stats-bar { animation: none; opacity: 1; }
+  .hero-bolt { animation: none; }
 }
 </style>
 </head>
@@ -873,7 +854,7 @@ body {
 </section>
 
 <!-- ── DASHBOARDS ─────────────────────────────────────────── -->
-<section class="section reveal">
+<section class="section">
   <div class="section-eyebrow">01 — Dashboards</div>
   <div class="dash-grid">
 
@@ -929,7 +910,7 @@ body {
 </section>
 
 <!-- ── GOALS ──────────────────────────────────────────────── -->
-<section class="section reveal">
+<section class="section">
   <div class="section-eyebrow" style="justify-content:space-between;max-width:100%">
     <span style="display:flex;align-items:center;gap:14px">
       02 — Goals &amp; Vision
@@ -941,7 +922,7 @@ body {
 </section>
 
 <!-- ── GROWTH ─────────────────────────────────────────────── -->
-<section class="section reveal">
+<section class="section">
   <div class="section-eyebrow">03 — Growth in Progress</div>
   <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 40px;text-align:center;background:var(--black2);border:1px solid var(--border);border-radius:16px;">
     <div style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,8vw,96px);font-weight:900;line-height:0.9;letter-spacing:-1px;color:var(--white);text-transform:uppercase;margin-bottom:24px">Growth<br><span style="-webkit-text-stroke:1px rgba(255,255,255,0.2);color:transparent">in Progress</span></div>
@@ -1177,11 +1158,6 @@ function saveGoals() {
   closeGoalModal();
 }
 
-// ── SCROLL REVEAL ─────────────────────────────────────────
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, {threshold:0.08});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 
 // ── FITNESS SNAPSHOT (data.json, refreshed from monthly Apple Health export) ──
