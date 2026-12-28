@@ -765,7 +765,7 @@ body {
   position: absolute;
   z-index: 0;
   top: -14%;
-  right: -9vw;
+  right: -11vw;
   height: 128%;
   width: auto;
   aspect-ratio: 66.4 / 74.8;
@@ -786,11 +786,8 @@ body {
 }
 .hero-date { font: italic 700 14px/1.1 var(--athletic); letter-spacing: 0.05em; color: var(--muted); margin-top: 4px; }
 .hero-greeting { font: italic 700 22px/1.1 var(--athletic); letter-spacing: 0.05em; color: var(--lime); margin-bottom: 20px; }
-.hero-headline {
-  font-family: 'League Spartan', 'Arial Black', sans-serif;
-  font-size: clamp(72px, min(12vw, 20vh), 176px);
-  line-height: 0.82; letter-spacing: -0.012em;
-}
+.hero-headline { line-height: 0; letter-spacing: 0; color: #fff; }
+.hero-headline svg { display: block; width: min(38vw, 80vh, 640px); height: auto; aspect-ratio: 259 / 152; }
 .hero-mantra { font: italic 700 20px/1.1 var(--athletic); letter-spacing: 0.05em; color: var(--concrete); }
 .hero-sub-line { display: none; }
 .hero .bookmark-bar { gap: 8px; }
@@ -805,15 +802,19 @@ body {
 .hero .stats-bar { gap: 40px; }
 .hero .stat-num { font: italic 800 56px/0.9 var(--athletic); color: #fff; font-variant-numeric: tabular-nums; }
 .hero .stat-lbl { font: italic 700 15px/1.1 var(--athletic); letter-spacing: 0.05em; color: var(--muted); margin-top: 6px; }
-.hero-scroll-hint { font: italic 700 15px/1 var(--athletic); letter-spacing: 0.05em; color: var(--concrete); background: #000; padding: 10px 14px; }
+.hero-scroll-hint { font: italic 700 15px/1 var(--athletic); letter-spacing: 0.05em; color: var(--concrete); padding: 10px 14px; }
 .hero-scroll-line { background: var(--concrete); }
+@media (max-width: 1000px) {
+  .hero-date-time { text-align: left; padding: 0; background: none; margin-top: 10px; }
+  .hero-top { flex-direction: column; justify-content: flex-start; }
+  .hero-bolt { right: -17vw; }
+  .hero-scroll-hint { display: none; }
+}
 @media (max-width: 768px) {
   .hero-bolt { height: 330px; max-width: none; top: -40px; right: -110px; }
   .hero-logo { font-size: 22px; }
-  .hero-date-time { text-align: left; padding: 0; background: none; margin-top: 10px; }
-  .hero-top { flex-direction: column; justify-content: flex-start; }
   .hero-center { padding-top: 130px; }
-  .hero-headline { font-size: clamp(68px, 23vw, 130px); }
+  .hero-headline svg { width: min(100%, 440px); }
   .hero .stats-bar { gap: 24px; }
   .hero .stat-num { font-size: 42px; }
   .hero .stat-lbl { font-size: 14px; }
@@ -843,7 +844,7 @@ body {
     <!-- LEFT: headline + bookmarks -->
     <div class="hero-left">
       <div class="hero-greeting">Good morning, Matt</div>
-      <div class="hero-headline">Go<br>One<br>More.</div>
+      <h1 class="hero-headline"><svg viewBox="10 5 259 152" role="img" aria-label="Iowa Ultra Endurance"><path fill="currentColor" fill-rule="evenodd" d="M36 15L57 15L57 66L36 66ZM111.96 57.97C104.13 66.27 91.57 69.19 80.44 65.3C69.32 61.41 61.95 51.53 61.95 40.5C61.95 23.86 78.28 11.33 95.89 14.48C113.5 17.62 123.66 34.87 117.01 50.33ZM98.3 40.85C98.3 45.35 94.81 49 90.5 49C86.19 49 82.7 45.35 82.7 40.85C82.7 36.35 86.19 32.7 90.5 32.7C94.81 32.7 98.3 36.35 98.3 40.85ZM206.35 15L226.45 15L246 66L223.2 66L221.4 59L209.7 59L207.7 66L186.75 66ZM215.7 35.8L218.05 46.55L213.35 46.55ZM11 69L32 69L32 96.75C32 101.3 34.6 104.05 38.6 104.05C42.6 104.05 45 101.3 45 96.75L45 69L63.95 69L63.95 98.8C63.95 113.9 52.5 120.95 37.5 120.95C22.5 120.95 11 113.9 11 98.8ZM69 69L90 69L90 101.8L105.8 101.8L105.8 120L69 120ZM101.8 69L151.15 69L151.15 86.5L137 86.5L137 120L116 120L116 86.5L101.8 86.5ZM157 90L172.45 69L178.8 69C193.2 69 202.9 74.85 202.9 83.85C202.9 90.5 201.9 92.85 196.55 97.4L208.25 120L186.1 120L178 102.7L178 120L157 120ZM178 83.65L179 83.65C181.9 83.65 184.6 84.85 184.6 87.62C184.6 90.4 181.9 91.6 179 91.6L178 91.6ZM228.3 69L248.45 69L268 120L245.2 120L243.4 113L231.7 113L229.7 120L208.75 120ZM237.7 89.8L240.05 100.55L235.35 100.55ZM10.25 132L22.45 132L22.45 134L12.85 134L12.85 142L22 142L22 144L12.85 144L12.85 154L22.45 154L22.45 156L10.25 156ZM40.15 132L43.05 132L51.65 150.85L51.65 132L54.25 132L54.25 156L51.35 156L42.75 137L42.75 156L40.15 156ZM70.6 131.85L74.65 131.85C81.05 131.85 85.35 136.75 85.35 144C85.35 151.25 81.05 156.15 74.65 156.15L70.6 156.15ZM73.1 134L74.65 134C80.15 134 82.3 137.45 82.3 144C82.3 150.55 80.15 154 74.65 154L73.1 154ZM101.5 132L104.15 132L104.15 148.2C104.15 152.85 105.2 153.95 108.2 153.95C111.2 153.95 112.25 152.85 112.25 148.2L112.25 132L114.9 132L114.9 148.2C114.9 153.85 112 156.1 108.2 156.1C104.4 156.1 101.5 153.85 101.5 148.2ZM132.55 131.95L138.25 131.95C143.45 131.95 146.2 134.65 146.2 138.4C146.2 141.55 144.4 143.65 141.2 144.55L148.25 156L145.25 156L137.9 144.85L135.15 144.85L135.15 156L132.55 156ZM135.15 133.95L138.25 133.95C142.75 133.95 143.6 135.45 143.6 138.4C143.6 141.35 142.75 142.85 138.25 142.85L135.15 142.85ZM160 156L167.6 132L170.85 132L178.45 156L175.65 156L173.12 148L165.33 148L162.8 156ZM165.97 146L172.48 146L169.23 135.3ZM193.15 132L196.05 132L204.65 150.85L204.65 132L207.25 132L207.25 156L204.35 156L195.75 137L195.75 156L193.15 156ZM238.35 132.9C236.85 132.3 234.55 131.9 232.55 131.9C226.15 131.9 223.1 136.8 223.1 144C223.1 151.2 226.15 156.1 232.55 156.1C234.85 156.1 237.2 155.5 238.7 154.1L237.9 152C236.7 153 234.35 154 232.55 154C227.05 154 226.05 150.5 226.05 144C226.05 137.5 227.05 134 232.55 134C234.15 134 236.35 134.4 237.65 135ZM255.25 132L267.45 132L267.45 134L257.85 134L257.85 142L267 142L267 144L257.85 144L257.85 154L267.45 154L267.45 156L255.25 156Z"/><path fill="#a8cc63" d="M154.6 6.7L154.6 37L189.5 37L156.4 81.5L156.4 50.85L123.1 50.85Z"/></svg></h1>
       <div class="hero-sub">
         <div class="hero-mantra">Stay Hard · Des Moines, IA</div>
         <div class="hero-sub-line"></div>
