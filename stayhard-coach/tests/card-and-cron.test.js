@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createCoachTools } from '../lib/coach-tools.js';
 import { renderCardPng, cardSize, prettyDate } from '../lib/nutrition-card.js';
 import { createTelegram } from '../lib/telegram.js';
-import { runEveningCheckin, isEveningSlot, NUDGE } from '../lib/evening.js';
+import { runEveningCheckin, isEveningSlot } from '../lib/evening.js';
 import { authorized } from '../lib/coach.js';
 
 const DAY = {
@@ -146,12 +146,11 @@ describe('evening check-in', () => {
     assert.equal(d.out.messages.length, 0);
   });
 
-  test('sends a short nudge when nothing was logged', async () => {
+  test('sends nothing when nothing was logged', async () => {
     const d = deps([]);
     const res = await runEveningCheckin({ ...d, now: SUMMER_830PM });
-    assert.equal(res.action, 'nudge');
-    assert.deepEqual(d.out.messages, [NUDGE]);
-    assert.ok(NUDGE.length < 120);
+    assert.equal(res.action, 'quiet');
+    assert.equal(d.out.messages.length, 0);
     assert.equal(d.out.cards.length, 0);
   });
 

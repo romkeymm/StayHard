@@ -11,8 +11,8 @@ export async function GET(request) {
   if (!authorized(request)) return new Response('Unauthorized', { status: 401 });
   const force = new URL(request.url).searchParams.get('force') === '1';
   try {
-    const { coach, sendCard, sendMessage } = buildCoach();
-    const result = await runEveningCheckin({ coach, sendCard, sendMessage, force });
+    const { coach, sendCard } = buildCoach();
+    const result = await runEveningCheckin({ coach, sendCard, force });
     return Response.json(result);
   } catch (e) {
     console.error('[evening]', e);
